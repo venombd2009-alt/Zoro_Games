@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrazyArcade - 12 Games Hub</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #161d2e;
+      --card-hover: #1e2840;
+      --accent: #8b5cf6;
+      --accent-2: #06b6d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26314d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: #101624;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a855f7, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .search-box input {
+      background: #182136;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero-note {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.22);
+      background: var(--card-hover);
+    }
+
+    .thumb {
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      background: linear-gradient(135deg, #1b253d, #111827);
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-cat {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-top h2 {
+      font-size: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    canvas {
+      background: #050811;
+      border: 1px solid #26314d;
+      border-radius: 10px;
+      max-width: 100%;
+    }
+
+    /* Chess UI */
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 360px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      border: 2px solid #475569;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .chess-sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chess-sq.light { background: #e2e8f0; color: #0f172a; }
+    .chess-sq.dark { background: #475569; color: #0f172a; }
+    .chess-sq.selected { outline: 3px solid #facc15; background: #fde047 !important; }
+
+    /* Mini Minecraft UI */
+    .mc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mc-block-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .mc-block-btn.active {
+      border-color: #22d3ee;
+      background: #0e7490;
+    }
+
+    /* 2048 & Memory & Minesweeper */
+    .g2048-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 72px);
+      gap: 8px;
+      background: #1e293b;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .g2048-cell {
+      width: 72px;
+      height: 72px;
+      background: #0f172a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 72px);
+      gap: 10px;
+    }
+
+    .mem-card {
+      width: 72px;
+      height: 72px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mine-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 38px);
+      gap: 4px;
+    }
+
+    .mine-cell {
+      width: 38px;
+      height: 38px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mine-cell.revealed {
+      background: #0f172a;
+    }
+
+    .status-line {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🎮 CrazyArcade 12</div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="গেম খুঁজুন (যেমন: Snake, Chess)..." oninput="renderCards()" />
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero-note">
+      সব ১২টি গেম এই এক ফাইলেই আছে। যেকোনো গেমে ক্লিক করে খেলো!
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="gamesGrid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 id="modalTitle">Game</h2>
+        <div class="modal-actions">
+          <button class="btn" id="restartBtn">রিস্টার্ট</button>
+          <button class="btn" onclick="closeModal()">বন্ধ করুন ✕</button>
+        </div>
+      </div>
+      <div class="hint" id="modalHint"></div>
+      <div class="stage" id="stage"></div>
+    </div>
+  </div>
+
+  <script>
+    const GAMES = [
+      { id: "chess", title: "দাবা (Chess)", icon: "♟️", cat: "Puzzle" },
+      { id: "minecraft", title: "Mini Minecraft", icon: "🧱", cat: "Classic" },
+      { id: "snake", title: "Neon Snake", icon: "🐍", cat: "Arcade" },
+      { id: "cyberworms", title: "Cyberworms", icon: "🪱", cat: "Arcade" },
+      { id: "pong", title: "Retro Pong", icon: "🏓", cat: "Arcade" },
+      { id: "brick", title: "Brick Breaker", icon: "🧱", cat: "Arcade" },
+      { id: "ttt", title: "Tic Tac Toe AI", icon: "❌", cat: "Puzzle" },
+      { id: "g2048", title: "2048 Puzzle", icon: "🔢", cat: "Puzzle" },
+      { id: "mines", title: "Minesweeper", icon: "💣", cat: "Puzzle" },
+      { id: "flappy", title: "Neon Hopper", icon: "🐦", cat: "Arcade" },
+      { id: "space", title: "Space Shooter", icon: "🚀", cat: "Arcade" },
+      { id: "memory", title: "Memory Match", icon: "🃏", cat: "Classic" }
+    ];
+
+    const CATS = ["All", "Arcade", "Puzzle", "Classic"];
+    let activeCat = "All";
+    let currentGameId = null;
+    let activeInterval = null;
+    let activeAnim = null;
+
+    function initFilters() {
+      const wrap = document.getElementById("filters");
+      wrap.innerHTML = CATS.map(c =>
+        `<button class="filter-btn ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      initFilters();
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("gamesGrid");
+      const list = GAMES.filter(g =>
+        (activeCat === "All" || g.cat === activeCat) &&
+        g.title.toLowerCase().includes(q)
+      );
+      grid.innerHTML = list.map(g => `
+        <div class="card" onclick="openGame('${g.id}')">
+          <div class="thumb">${g.icon}</div>
+          <div class="card-body">
+            <div class="card-title">${g.title}</div>
+            <div class="card-cat">${g.cat}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function cleanupGame() {
+      if (activeInterval) clearInterval(activeInterval);
+      if (activeAnim) cancelAnimationFrame(activeAnim);
+      activeInterval = null;
+      activeAnim = null;
+      window.onkeydown = null;
+    }
+
+    function openGame(id) {
+      cleanupGame();
+      currentGameId = id;
+      const g = GAMES.find(x => x.id === id);
+      document.getElementById("modalTitle").innerText = g.title;
+      document.getElementById("restartBtn").onclick = () => openGame(id);
+      document.getElementById("modal").classList.add("open");
+
+      const runners = {
+        chess: runChess,
+        minecraft: runMinecraft,
+        snake: runSnake,
+        cyberworms: runCyberworms,
+        pong: runPong,
+        brick: runBrick,
+        ttt: runTTT,
+        g2048: run2048,
+        mines: runMines,
+        flappy: runFlappy,
+        space: runSpace,
+        memory: runMemory
+      };
+      runners[id]();
+    }
+
+    function closeModal() {
+      cleanupGame();
+      document.getElementById("modal").classList.remove("open");
+      document.getElementById("stage").innerHTML = "";
+    }
+
+    function makeCanvas(w = 420, h = 420) {
+      const stage = document.getElementById("stage");
+      stage.innerHTML = `<canvas id="c" width="${w}" height="${h}"></canvas><div class="status-line" id="status"></div>`;
+      const c = document.getElementById("c");
+      return { c, ctx: c.getContext("2d"), status: document.getElementById("status") };
+    }
+
+    // 1. CHESS
+    function runChess() {
+      document.getElementById("modalHint").innerText = "একটি গুটিতে ক্লিক করে খালি বা প্রতিপক্ষের ঘরে ক্লিক করো। (White আগে শুরু করবে)";
+      const start = [
+        ["♜","♞","♝","♛","♚","♝","♞","♜"],
+        ["♟","♟","♟","♟","♟","♟","♟","♟"],
+        ["","","","","","","",""],
+        ["","","","","","","",""],
+        ["","","","","","","",""],
+        ["","","","","","","",""],
+        ["♙","♙","♙","♙","♙","♙","♙","♙"],
+        ["♖","♘","♗","♕","♔","♗","♘","♖"]
+      ];
+      let board = start.map(r => [...r]);
+      let selected = null;
+      let turn = "white";
+
+      const isWhite = p => "♙♖♘♗♕♔".includes(p);
+      const isBlack = p => "♟♜♞♝♛♚".includes(p);
+
+      const stage = document.getElementById("stage");
+      stage.innerHTML = `<div class="chess-board" id="cb"></div><div class="status-line" id="cStatus">White's Turn</div>`;
+
+      function draw() {
+        const cb = document.getElementById("cb");
+        cb.innerHTML = "";
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const sq = document.createElement("div");
+            const isSel = selected && selected[0] === r && selected[1] === c;
+            sq.className = `chess-sq ${(r + c) % 2 === 0 ? "light" : "dark"} ${isSel ? "selected" : ""}`;
+            sq.innerText = board[r][c];
+            sq.onclick = () => clickSq(r, c);
+            cb.appendChild(sq);
+          }
+        }
+        document.getElementById("cStatus").innerText = `${turn === "white" ? "White" : "Black"} এর চাল`;
+      }
+
+      function clickSq(r, c) {
+        const piece = board[r][c];
+        if (selected) {
+          const [sr, sc] = selected;
+          if (sr === r && sc === c) { selected = null; draw(); return; }
+          const moving = board[sr][sc];
+          const target = board[r][c];
+          const validTarget = turn === "white" ? !isWhite(target) : !isBlack(target);
+          if (validTarget) {
+            board[r][c] = moving;
+            board[sr][sc] = "";
+            turn = turn === "white" ? "black" : "white";
+          }
+          selected = null;
+          draw();
+        } else if ((turn === "white" && isWhite(piece)) || (turn === "black" && isBlack(piece))) {
+          selected = [r, c];
+          draw();
+        }
+      }
+      draw();
+    }
+
+    // 2. MINI MINECRAFT
+    function runMinecraft() {
+      document.getElementById("modalHint").innerText = "ব্লক বেছে নিয়ে গ্রিডে ক্লিক করে বসাও, অথবা Right-Click / Alt+Click করে ভাঙো।";
+      const types = [
+        { name: "Grass", color: "#22c55e" },
+        { name: "Dirt", color: "#92400e" },
+        { name: "Stone", color: "#64748b" },
+        { name: "Wood", color: "#b45309" },
+        { name: "Water", color: "#0284c7" }
+      ];
+      let chosen = types[0];
+      const stage = document.getElementById("stage");
+      stage.innerHTML = `<div class="mc-toolbar" id="mcBar"></div><canvas id="mcC" width="400" height="320"></canvas>`;
+      const bar = document.getElementById("mcBar");
+      types.forEach((t, i) => {
+        const b = document.createElement("button");
+        b.className = `mc-block-btn ${i === 0 ? "active" : ""}`;
+        b.innerText = t.name;
+        b.onclick = () => {
+          chosen = t;
+          document.querySelectorAll(".mc-block-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+        };
+        bar.appendChild(b);
+      });
+
+      const size = 20;
+      const cols = 20, rows = 16;
+      const grid = Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols }, () => (r > 10 ? "#92400e" : r === 10 ? "#22c55e" : null))
+      );
+      const mcC = document.getElementById("mcC");
+      const mctx = mcC.getContext("2d");
+
+      function renderMC() {
+        mctx.fillStyle = "#0ea5e9";
+        mctx.fillRect(0, 0, mcC.width, mcC.height);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (grid[r][c]) {
+              mctx.fillStyle = grid[r][c];
+              mctx.fillRect(c * size, r * size, size - 1, size - 1);
+            }
+          }
+        }
+      }
+
+      mcC.oncontextmenu = e => e.preventDefault();
+      mcC.onmousedown = e => {
+        const rect = mcC.getBoundingClientRect();
+        const c = Math.floor((e.clientX - rect.left) / size);
+        const r = Math.floor((e.clientY - rect.top) / size);
+        if (r >= 0 && r < rows && c >= 0 && c < cols) {
+          if (e.button === 2 || e.altKey) grid[r][c] = null;
+          else grid[r][c] = chosen.color;
+          renderMC();
+        }
+      };
+      renderMC();
+    }
+
+    // 3. SNAKE
+    function runSnake() {
+      document.getElementById("modalHint").innerText = "Arrow Keys দিয়ে সাপ চালাও আর লাল খাবার খাও।";
+      const { c, ctx, status } = makeCanvas(400, 400);
+      const g = 20;
+      let snake = [{ x: 160, y: 160 }];
+      let dx = g, dy = 0, score = 0;
+      let food = { x: 240, y: 200 };
+
+      window.onkeydown = e => {
+        if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) e.preventDefault();
+        if (e.key === "ArrowLeft" && dx === 0) { dx = -g; dy = 0; }
+        if (e.key === "ArrowRight" && dx === 0) { dx = g; dy = 0; }
+        if (e.key === "ArrowUp" && dy === 0) { dx = 0; dy = -g; }
+        if (e.key === "ArrowDown" && dy === 0) { dx = 0; dy = g; }
+      };
+
+      activeInterval = setInterval(() => {
+        const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+        if (head.x < 0 || head.x >= c.width || head.y < 0 || head.y >= c.height || snake.some(s => s.x === head.x && s.y === head.y)) {
+          status.innerText = `Game Over! Score: ${score} (রিস্টার্ট চাপো)`;
+          clearInterval(activeInterval);
+          return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10;
+          food = { x: Math.floor(Math.random() * (c.width / g)) * g, y: Math.floor(Math.random() * (c.height / g)) * g };
+        } else snake.pop();
+
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(food.x, food.y, g - 2, g - 2);
+        ctx.fillStyle = "#22c55e";
+        snake.forEach(p => ctx.fillRect(p.x, p.y, g - 2, g - 2));
+        status.innerText = `Score: ${score}`;
+      }, 110);
+    }
+
+    // 4. CYBERWORMS
+    function runCyberworms() {
+      document.getElementById("modalHint").innerText = "মাউস নাড়ালে সাইবার-ওয়ার্ম সেই দিকে ছুটবে। উজ্জ্বল বলগুলো খেয়ে বড় হও!";
+      const { c, ctx, status } = makeCanvas(440, 380);
+      let worm = Array.from({ length: 14 }, (_, i) => ({ x: 220 - i * 6, y: 190 }));
+      let target = { x: 300, y: 190 };
+      let pellets = Array.from({ length: 25 }, () => ({
+        x: 20 + Math.random() * (c.width - 40),
+        y: 20 + Math.random() * (c.height - 40),
+        color: ["#22d3ee", "#f472b6", "#facc15", "#a78bfa"][Math.floor(Math.random() * 4)]
+      }));
+      let score = 0;
+
+      c.onmousemove = e => {
+        const r = c.getBoundingClientRect();
+        target.x = e.clientX - r.left;
+        target.y = e.clientY - r.top;
+      };
+
+      activeInterval = setInterval(() => {
+        const head = worm[0];
+        const angle = Math.atan2(target.y - head.y, target.x - head.x);
+        const nx = Math.max(10, Math.min(c.width - 10, head.x + Math.cos(angle) * 3.5));
+        const ny = Math.max(10, Math.min(c.height - 10, head.y + Math.sin(angle) * 3.5));
+        worm.unshift({ x: nx, y: ny });
+        worm.pop();
+
+        pellets.forEach(p => {
+          if (Math.hypot(p.x - nx, p.y - ny) < 14) {
+            score += 5;
+            worm.push({ ...worm[worm.length - 1] });
+            p.x = 20 + Math.random() * (c.width - 40);
+            p.y = 20 + Math.random() * (c.height - 40);
+          }
+        });
+
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, c.width, c.height);
+        pellets.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        worm.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? "#67e8f9" : "#06b6d4";
+          ctx.beginPath();
+          ctx.arc(seg.x, seg.y, idx === 0 ? 8 : 6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        status.innerText = `Length Score: ${score}`;
+      }, 20);
+    }
+
+    // 5. PONG
+    function runPong() {
+      document.getElementById("modalHint").innerText = "Arrow Up / Arrow Down চাপো অথবা মাউস দিয়ে প্যাডেল সরাও।";
+      const { c, ctx, status } = makeCanvas(440, 320);
+      let py = 130, ay = 130, bx = 220, by = 160, vx = 3.5, vy = 2.5, pScore = 0, aScore = 0;
+
+      window.onkeydown = e => {
+        if (e.key === "ArrowUp") py = Math.max(0, py - 22);
+        if (e.key === "ArrowDown") py = Math.min(c.height - 60, py + 22);
+      };
+      c.onmousemove = e => {
+        const r = c.getBoundingClientRect();
+        py = Math.max(0, Math.min(c.height - 60, e.clientY - r.top - 30));
+      };
+
+      activeInterval = setInterval(() => {
+        bx += vx; by += vy;
+        if (by < 6 || by > c.height - 6) vy *= -1;
+        ay += (by - (ay + 30)) * 0.07;
+
+        if (bx < 22 && by > py && by < py + 60) vx = Math.abs(vx);
+        if (bx > c.width - 22 && by > ay && by < ay + 60) vx = -Math.abs(vx);
+
+        if (bx < 0) { aScore++; bx = 220; by = 160; }
+        if (bx > c.width) { pScore++; bx = 220; by = 160; }
+
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(10, py, 10, 60);
+        ctx.fillRect(c.width - 20, ay, 10, 60);
+        ctx.beginPath();
+        ctx.arc(bx, by, 6, 0, Math.PI * 2);
+        ctx.fill();
+        status.innerText = `তুমি: ${pScore} | AI: ${aScore}`;
+      }, 16);
+    }
+
+    // 6. BRICK BREAKER
+    function runBrick() {
+      document.getElementById("modalHint").innerText = "Arrow Left / Right বা মাউস দিয়ে বল আটকে সব ইট ভাঙো।";
+      const { c, ctx, status } = makeCanvas(420, 360);
+      let px = 170, bx = 210, by = 280, vx = 3, vy = -3, score = 0;
+      const rows = 4, cols = 7, bw = 50, bh = 16;
+      const bricks = [];
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          bricks.push({ x: 18 + col * 56, y: 30 + r * 24, alive: true });
+        }
+      }
+
+      window.onkeydown = e => {
+        if (e.key === "ArrowLeft") px = Math.max(0, px - 25);
+        if (e.key === "ArrowRight") px = Math.min(c.width - 80, px + 25);
+      };
+      c.onmousemove = e => {
+        const r = c.getBoundingClientRect();
+        px = Math.max(0, Math.min(c.width - 80, e.clientX - r.left - 40));
+      };
+
+      activeInterval = setInterval(() => {
+        bx += vx; by += vy;
+        if (bx < 6 || bx > c.width - 6) vx *= -1;
+        if (by < 6) vy *= -1;
+        if (by > c.height - 20 && bx > px && bx < px + 80) vy = -Math.abs(vy);
+        if (by > c.height) {
+          status.innerText = `Game Over! Score: ${score}`;
+          clearInterval(activeInterval);
+          return;
+        }
+
+        bricks.forEach(b => {
+          if (b.alive && bx > b.x && bx < b.x + bw && by > b.y && by < b.y + bh) {
+            b.alive = false;
+            vy *= -1;
+            score += 10;
+          }
+        });
+
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, c.width, c.height);
+        bricks.forEach(b => {
+          if (b.alive) {
+            ctx.fillStyle = "#a855f7";
+            ctx.fillRect(b.x, b.y, bw, bh);
+          }
+        });
+        ctx.fillStyle = "#22d3ee";
+        ctx.fillRect(px, c.height - 16, 80, 10);
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(bx, by, 6, 0, Math.PI * 2);
+        ctx.fill();
+        status.innerText = `Score: ${score}`;
+      }, 16);
+    }
+
+    // 7. TIC TAC TOE
+    function runTTT() {
+      document.getElementById("modalHint").innerText = "যেকোনো ঘরে ক্লিক করে X বসাও।";
+      const { c, ctx, status } = makeCanvas(300, 300);
+      let b = Array(9).fill("");
+      let done = false;
+
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const checkWin = p => wins.some(w => w.every(i => b[i] === p));
+
+      function draw() {
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, 300, 300);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 3;
+        [100, 200].forEach(pos => {
+          ctx.beginPath(); ctx.moveTo(pos, 0); ctx.lineTo(pos, 300); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, pos); ctx.lineTo(300, pos); ctx.stroke();
+        });
+        ctx.font = "bold 48px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        b.forEach((v, i) => {
+          ctx.fillStyle = v === "X" ? "#38bdf8" : "#f43f5e";
+          ctx.fillText(v, (i % 3) * 100 + 50, Math.floor(i / 3) * 100 + 52);
+        });
+      }
+
+      c.onclick = e => {
+        if (done) return;
+        const r = c.getBoundingClientRect();
+        const idx = Math.floor((e.clientY - r.top) / 100) * 3 + Math.floor((e.clientX - r.left) / 100);
+        if (b[idx] !== "") return;
+        b[idx] = "X";
+        draw();
+        if (checkWin("X")) { status.innerText = "তুমি জিতেছ! 🎉"; done = true; return; }
+        const empty = b.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+        if (!empty.length) { status.innerText = "ড্র হয়েছে!"; done = true; return; }
+        const ai = empty[Math.floor(Math.random() * empty.length)];
+        b[ai] = "O";
+        draw();
+        if (checkWin("O")) { status.innerText = "AI জিতেছে!"; done = true; }
+      };
+      status.innerText = "তোমার পালা (X)";
+      draw();
+    }
+
+    // 8. 2048
+    function run2048() {
+      document.getElementById("modalHint").innerText = "Arrow Keys দিয়ে সংখ্যাগুলো স্লাইড করে মিলিয়ে 2048 বানাও।";
+      const stage = document.getElementById("stage");
+      stage.innerHTML = `<div class="g2048-grid" id="g2048"></div><div class="status-line" id="s2048">Score: 0</div>`;
+      let grid = Array(16).fill(0);
+      let score = 0;
+
+      function addTile() {
+        const empty = grid.map((v, i) => v === 0 ? i : null).filter(v => v !== null);
+        if (empty.length) grid[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
+      }
+
+      function draw() {
+        const el = document.getElementById("g2048");
+        el.innerHTML = grid.map(v => `<div class="g2048-cell">${v || ""}</div>`).join("");
+        document.getElementById("s2048").innerText = `Score: ${score}`;
+      }
+
+      function slideLine(arr) {
+        let filtered = arr.filter(x => x !== 0);
+        for (let i = 0; i < filtered.length - 1; i++) {
+          if (filtered[i] === filtered[i + 1]) {
+            filtered[i] *= 2;
+            score += filtered[i];
+            filtered[i + 1] = 0;
+          }
+        }
+        filtered = filtered.filter(x => x !== 0);
+        while (filtered.length < 4) filtered.push(0);
+        return filtered;
+      }
+
+      window.onkeydown = e => {
+        if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
+        e.preventDefault();
+        const prev = [...grid];
+        for (let r = 0; r < 4; r++) {
+          let row = [grid[r*4], grid[r*4+1], grid[r*4+2], grid[r*4+3]];
+          if (e.key === "ArrowLeft") row = slideLine(row);
+          if (e.key === "ArrowRight") row = slideLine(row.reverse()).reverse();
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            for (let c = 0; c < 4; c++) grid[r*4+c] = row[c];
+          }
+        }
+        for (let col = 0; col < 4; col++) {
+          let cArr = [grid[col], grid[4+col], grid[8+col], grid[12+col]];
+          if (e.key === "ArrowUp") cArr = slideLine(cArr);
+          if (e.key === "ArrowDown") cArr = slideLine(cArr.reverse()).reverse();
+          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            for (let r = 0; r < 4; r++) grid[r*4+col] = cArr[r];
+          }
+        }
+        if (prev.some((v, i) => v !== grid[i])) { addTile(); draw(); }
+      };
+
+      addTile(); addTile(); draw();
+    }
+
+    // 9. MINESWEEPER
+    function runMines() {
+      document.getElementById("modalHint").innerText = "ঘরে ক্লিক করে খোলো—বোমা (💣) এড়িয়ে সব নিরাপদ ঘর খোলাই লক্ষ্য।";
+      const size = 8, minesCount = 9;
+      const stage = document.getElementById("stage");
+      stage.innerHTML = `<div class="mine-grid" id="mGrid"></div><div class="status-line" id="mStatus">নিরাপদ ঘর খোলো</div>`;
+      const gridEl = document.getElementById("mGrid");
+      const statusEl = document.getElementById("mStatus");
+
+      const cells = Array.from({ length: size * size }, () => ({ mine: false, open: false, count: 0 }));
+      let placed = 0;
+      while (placed < minesCount) {
+        const idx = Math.floor(Math.random() * cells.length);
+        if (!cells[idx].mine) { cells[idx].mine = true; placed++; }
+      }
+
+      const neighbors = idx => {
+        const r = Math.floor(idx / size), c = idx % size, res = [];
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (!dr && !dc) continue;
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < size && nc >= 0 && nc < size) res.push(nr * size + nc);
+          }
+        }
+        return res;
+      };
+
+      cells.forEach((cell, i) => {
+        cell.count = neighbors(i).filter(n => cells[n].mine).length;
+      });
+
+      function render() {
+        gridEl.innerHTML = "";
+        cells.forEach((cell, i) => {
+          const btn = document.createElement("button");
+          btn.className = `mine-cell ${cell.open ? "revealed" : ""}`;
+          if (cell.open) btn.innerText = cell.mine ? "💣" : (cell.count || "");
+          btn.onclick = () => {
+            if (cell.open) return;
+            cell.open = true;
+            if (cell.mine) {
+              cells.forEach(x => x.open = true);
+              statusEl.innerText = "বোমা ফুটেছে! Game Over";
+            } else {
+              statusEl.innerText = "চালিয়ে যাও!";
+            }
+            render();
+          };
+          gridEl.appendChild(btn);
+        });
+      }
+      render();
+    }
+
+    // 10. FLAPPY
+    function runFlappy() {
+      document.getElementById("modalHint").innerText = "Spacebar চাপো অথবা ক্যানভাসে ক্লিক করে উড়ো।";
+      const { c, ctx, status } = makeCanvas(380, 420);
+      let y = 200, v = 0, px = 380, gap = 125, topH = 110, score = 0;
+      const jump = () => { v = -6.2; };
+      window.onkeydown = e => { if (e.code === "Space") { e.preventDefault(); jump(); } };
+      c.onclick = jump;
+
+      activeInterval = setInterval(() => {
+        v += 0.38; y += v; px -= 3.2;
+        if (px < -50) { px = 380; topH = 30 + Math.random() * 190; score++; }
+
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#8b5cf6";
+        ctx.fillRect(px, 0, 46, topH);
+        ctx.fillRect(px, topH + gap, 46, c.height);
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath(); ctx.arc(90, y, 11, 0, Math.PI * 2); ctx.fill();
+
+        if (y < 0 || y > c.height || (px < 101 && px > 44 && (y < topH || y > topH + gap))) {
+          status.innerText = `Game Over! Score: ${score}`;
+          clearInterval(activeInterval);
+        } else {
+          status.innerText = `Score: ${score}`;
+        }
+      }, 16);
+    }
+
+    // 11. SPACE SHOOTER
+    function runSpace() {
+      document.getElementById("modalHint").innerText = "Arrow Left / Right দিয়ে জাহাজ চালাও, Spacebar দিয়ে গুলি করো।";
+      const { c, ctx, status } = makeCanvas(400, 420);
+      let sx = 185, bullets = [], enemies = [], score = 0, frame = 0;
+
+      window.onkeydown = e => {
+        if (["ArrowLeft","ArrowRight","Space"].includes(e.key) || e.code === "Space") e.preventDefault();
+        if (e.key === "ArrowLeft") sx = Math.max(10, sx - 22);
+        if (e.key === "ArrowRight") sx = Math.min(c.width - 40, sx + 22);
+        if (e.code === "Space") bullets.push({ x: sx + 13, y: c.height - 45 });
+      };
+
+      activeInterval = setInterval(() => {
+        frame++;
+        if (frame % 45 === 0) enemies.push({ x: 20 + Math.random() * (c.width - 60), y: -20 });
+        bullets.forEach(b => b.y -= 6);
+        enemies.forEach(en => en.y += 2.2);
+
+        bullets.forEach((b, bi) => {
+          enemies.forEach((en, ei) => {
+            if (b.x > en.x && b.x < en.x + 28 && b.y > en.y && b.y < en.y + 24) {
+              bullets.splice(bi, 1);
+              enemies.splice(ei, 1);
+              score += 10;
+            }
+          });
+        });
+
+        ctx.fillStyle = "#050811";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#22d3ee";
+        ctx.fillRect(sx, c.height - 34, 30, 20);
+        ctx.fillStyle = "#facc15";
+        bullets.forEach(b => ctx.fillRect(b.x, b.y, 4, 10));
+        ctx.fillStyle = "#f43f5e";
+        enemies.forEach(en => ctx.fillRect(en.x, en.y, 28, 22));
+        status.innerText = `Score: ${score}`;
+      }, 16);
+    }
+
+    // 12. MEMORY MATCH
+    function runMemory() {
+      document.getElementById("modalHint").innerText = "একই রকম দুটি ইমোজি কার্ড খুঁজে বের করো।";
+      const stage = document.getElementById("stage");
+      stage.innerHTML = `<div class="mem-grid" id="memGrid"></div><div class="status-line" id="memStatus">Matches: 0 / 8</div>`;
+      const gridEl = document.getElementById("memGrid");
+      const icons = ["🐶","🐱","🦊","🐼","🐸","🦁","🐵","🦄"];
+      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+      let open = [], matched = new Set();
+
+      function render() {
+        gridEl.innerHTML = "";
+        deck.forEach((emo, idx) => {
+          const card = document.createElement("div");
+          card.className = "mem-card";
+          const show = open.includes(idx) || matched.has(idx);
+          card.innerText = show ? emo : "❓";
+          card.onclick = () => {
+            if (show || open.length === 2) return;
+            open.push(idx);
+            render();
+            if (open.length === 2) {
+              const [a, b] = open;
+              if (deck[a] === deck[b]) {
+                matched.add(a); matched.add(b);
+                open = [];
+                document.getElementById("memStatus").innerText = `Matches: ${matched.size / 2} / 8`;
+                render();
+              } else {
+                setTimeout(() => { open = []; render(); }, 550);
+              }
+            }
+          };
+          gridEl.appendChild(card);
+        });
+      }
+      render();
+    }
+
+    initFilters();
+    renderCards();
+  </script>
+</body>
+</html>
